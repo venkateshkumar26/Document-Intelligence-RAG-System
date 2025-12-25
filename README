@@ -1,0 +1,81 @@
+# Document Intelligence System using Retrieval-Augmented Generation (RAG)
+
+## Overview
+
+This project implements an end-to-end **Retrieval-Augmented Generation (RAG)** system that enables users to upload PDF documents and ask natural language questions grounded strictly in the document content.
+
+The system combines **document chunking, vector similarity search, and large language models (LLMs)** to deliver accurate, context-aware answers while minimizing hallucinations.
+
+This project is designed with **modular architecture**, **production-ready APIs**, and **scalable vector storage**, making it suitable for real-world enterprise use cases.
+
+---
+
+## Problem Statement
+
+Traditional LLMs cannot directly reason over private or user-uploaded documents. This project solves that problem by:
+
+- Converting documents into vector embeddings
+- Retrieving only the most relevant document chunks
+- Augmenting LLM responses with retrieved context
+
+As a result, answers are **document-grounded, explainable, and reliable**.
+
+---
+
+## Key Features
+
+- Upload and process PDF documents via REST API
+- Automatic text extraction and chunking
+- Vector storage using Pinecone with per-document namespaces
+- Semantic search-based retrieval
+- Context-aware question answering using LLMs
+- Stateless, scalable FastAPI backend
+
+---
+
+## System Architecture
+
+User
+└── Upload PDF
+└── Text Extraction (PyPDFLoader)
+└── Text Chunking
+└── Embedding Generation (HuggingFace)
+└── Vector Store (Pinecone)
+└── Retriever (Top-K Similarity)
+└── LLM (Groq)
+└── Answer
+
+## Tech Stack
+
+### Backend & APIs
+- **FastAPI** – RESTful API framework
+- **Python 3.10+**
+
+### NLP & LLM
+- **LangChain**
+- **LLaMA 3.1 (via Groq API)**
+- **Sentence Transformers (`all-mpnet-base-v2`)**
+
+### Vector Database
+- **Pinecone**
+  - Namespace-based indexing per document
+  - Scalable similarity search
+
+### Document Processing
+- **PyPDFLoader**
+- **RecursiveCharacterTextSplitter**
+
+---
+
+## API Endpoints
+
+### 1. Upload PDF
+
+Uploads a PDF, processes it, and stores embeddings in the vector database.
+
+**Response**
+```json
+{
+  "message": "PDF processed successfully",
+  "pdf_id": "<unique_document_id>"
+}
